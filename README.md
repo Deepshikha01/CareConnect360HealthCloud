@@ -1,58 +1,84 @@
-# Salesforce DX Project
+# CareConnect 360 Health Cloud
 
-Salesforce DX is a development approach that brings source-driven development, team collaboration, and continuous integration to the Salesforce Platform. Instead of working directly in an org through a web browser, you work with metadata as source files in a local DX project, track changes in version control, and deploy through automated processes.
+A polished Salesforce Health Cloud project built with Salesforce DX, Apex, Lightning components, and OmniStudio to support care-centric business processes and digital experiences.
 
-This project template gets you started with the tools and structure you need to build Salesforce applications using source control, scratch orgs, and the Salesforce CLI.
+## Why this project stands out
 
-## Prerequisites
+This repository showcases a modern, source-driven Salesforce implementation focused on healthcare workflows and patient engagement. It combines core platform development with OmniStudio-based automation to demonstrate practical enterprise-ready solutions.
 
-Before you start, make sure you have:
+### Highlights
 
-- **Salesforce CLI** - Download from [developer.salesforce.com/tools/salesforcecli](https://developer.salesforce.com/tools/salesforcecli). See [Install Salesforce CLI](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm) for details.
-- **VS Code with Salesforce Extension Pack** - See [Installation Instructions](https://developer.salesforce.com/docs/platform/sfvscode-extensions/guide/install.html) for details. Includes the Agentforce Vibes extension.
-- **A development org** - Sign up for a free Developer Edition org [here](https://developer.salesforce.com/signup).
-- **Dev Hub enabled** (optional, required to create scratch orgs) - You can enable Dev Hub in your development org under Setup > Dev Hub.  See [Provide Developers Access to Salesforce DX Tools](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_setup_dx_tools.htm).
+- 💙 Health Cloud-oriented metadata structure
+- 🧠 OmniStudio components for data transformation and process orchestration
+- ⚡ Lightning UI assets with Aura and LWC
+- 🔄 Source-driven development using Salesforce DX
+- 🛠️ Apex, triggers, layouts, and permissions built for scalable customization
 
-## Project Structure
+## Project structure
 
-Your DX project follows this structure:
+```text
+CareConnect360HealthCloud/
+├── config/                      # Scratch org and project configuration
+├── force-app/main/default/      # Main metadata package
+│   ├── applications/            # App definitions
+│   ├── aura/                    # Aura bundles
+│   ├── classes/                 # Apex classes
+│   ├── components/              # Lightning components
+│   ├── flexipages/              # Lightning pages
+│   ├── layouts/                 # Page layouts
+│   ├── lwc/                     # Lightning Web Components
+│   ├── objects/                 # Custom objects and fields
+│   ├── omniDataTransforms/      # OmniStudio DataMappers
+│   ├── omniIntegrationProcedures/ # OmniStudio integration procedures
+│   ├── omniUiCard/              # OmniStudio FlexCards
+│   ├── permissionsets/          # Permission sets
+│   ├── staticresources/         # Static assets
+│   ├── tabs/                    # Custom tabs
+│   └── triggers/                # Apex triggers
+├── manifest/                    # Package.xml-based metadata manifest
+├── scripts/                     # Automation and helper scripts
+├── sfdx-project.json            # Salesforce DX project config
+└── README.md                    # Project overview
+```
 
-- **`force-app/main/default/`** - Your metadata source files live in this default package directory. You can configure additional package directories in the `sfdx-project.json` file.
-- **`config/`** - Scratch org definitions and project settings
-- **`scripts/`** - Automation scripts for common tasks
-- **`sfdx-project.json`** - Project manifest that defines package directories, namespace, API version, and other project-level settings
+## Tech stack
 
-See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm).
+- Salesforce DX
+- Apex
+- Aura
+- Lightning Web Components (LWC)
+- OmniStudio
+- Metadata API / Source Tracking
+- VS Code + Salesforce Extensions
 
-## Get Started
+## Getting started
 
-Ready to start developing? The [Get Started with Salesforce DX](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_get_started_dx.htm) guide walks you through your first project, from creating a scratch org to creating a simple Apex class or LWC to deploying your code to a sandbox.
+1. Install the Salesforce CLI and the Salesforce Extension Pack for VS Code.
+2. Authenticate an org:
+   ```bash
+   sf org login web --alias careconnect360
+   ```
+3. Retrieve or deploy metadata as needed:
+   ```bash
+   sf project retrieve start --metadata OmniDataTransform --target-org careconnect360
+   sf project deploy start --target-org careconnect360
+   ```
+4. Open the org in the browser:
+   ```bash
+   sf org open --target-org careconnect360
+   ```
 
-## Common Salesforce CLI Commands
+## What this project demonstrates
 
-Here are common CLI commands that you'll use the most:
+This project reflects strong Salesforce development capabilities in areas such as:
 
-- `sf org login web`: Authorize an org
-- `sf org open`: Open your org in a browser
-- `sf org create scratch`: Create a scratch org
-- `sf project deploy start`: Deploy metadata to your org
-- `sf project retrieve start`: Retrieve metadata from your org
-- `sf template generate <artifact>`: Scaffold new components, such as Apex classes and triggers, LWC components, Lightning apps, and more
-- `sf apex <command>`: Run Apex tests, run anonymous Apex blocks, and view logs
-- `sf data <command>`: Work with test data
-- `sf alias <command>`: Manage org aliases
-- `sf config <command>`: Configure CLI settings
+- declarative and programmatic customization
+- source-driven architecture
+- OmniStudio-based automation and data handling
+- reusable Lightning UI development
+- clean metadata organization for collaboration and deployment
 
-## Use Agentforce Vibes to Build Lightning Apps
+## Next step
 
-Transform your ideas into custom Lightning apps that extend CRM workflows directly in Lightning Experience. Through natural conversations with Agentforce Vibes, implement custom objects and fields, complex business logic, and dynamic UI components. See [Build a Lightning App Using Agentforce Vibes](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/lexapp-overview.html).
-
-## Additional Resources
-
-- [Agentforce Vibes Developer Guide](https://developer.salesforce.com/docs/platform/einstein-for-devs/guide/einstein-overview.html)
-- [Salesforce CLI Installation Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/)
-- [Salesforce CLI Plugin Development Guide](https://developer.salesforce.com/docs/platform/salesforce-cli-plugin/guide/conceptual-overview.html)
-- [Salesforce VS Code Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
+This repository is well-suited for showcasing Salesforce development skills in interviews, portfolio reviews, and technical discussions focused on Health Cloud, OmniStudio, and modern DX practices.
 
